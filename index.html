@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consent Form - Lyceum of the Philippines University</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes colorCycle {
+            0% { filter: hue-rotate(0deg); }
+            25% { filter: hue-rotate(90deg); }
+            50% { filter: hue-rotate(180deg); }
+            75% { filter: hue-rotate(270deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            transition: all 2s ease;
+        }
+        
+        .interactive-element {
+            cursor: pointer;
+            transition: all 2s ease;
+        }
+        
+        .color-cycling {
+            animation: colorCycle 2s infinite linear;
+        }
+        
+        .signature-line {
+            border-bottom: 1px solid #000;
+            width: 100%;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-blue-800 mb-2">Lyceum of the Philippines University – Manila</h1>
+            <h2 class="text-xl text-blue-700">College of Arts and Sciences</h2>
+        </header>
+
+        <!-- Consent Form Table -->
+        <table class="w-full border-collapse bg-white shadow-lg rounded-lg overflow-hidden">
+            <thead class="bg-blue-900 text-white">
+                <tr>
+                    <th colspan="2" class="py-3 px-6 text-left">CONSENT FORM</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Title Row -->
+                <tr class="border-b">
+                    <td class="py-3 px-6 font-semibold w-1/3">Title of Research Project:</td>
+                    <td class="py-3 px-6"><input type="text" class="w-full p-2 border rounded" placeholder="Enter project title"></td>
+                </tr>
+                
+                <!-- Researcher Info -->
+                <tr class="border-b">
+                    <td class="py-3 px-6 font-semibold">Researcher’s Name and Contact Information:</td>
+                    <td class="py-3 px-6">
+                        <div id="researchers-container">
+                            <!-- Researcher entries will be added dynamically -->
+                        </div>
+                        <button onclick="addResearcher()" class="mt-2 bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600">Add Researcher</button>
+                    </td>
+                </tr>
+                
+                <!-- Introduction -->
+                <tr class="border-b">
+                    <td class="py-3 px-6 font-semibold">Introduction</td>
+                    <td class="py-3 px-6">
+                        <p>You are being invited to participate in a research study conducted by [Researcher(s) Name(s)]. Before you decide whether to participate, it is important that you understand why the research is being conducted, what your participation will involve, and how your data will be handled. This form provides information about the study and your rights as a participant and asks for your consent to participate. Please take time to read the following information carefully and ask any questions if anything is unclear.</p>
+                    </td>
+                </tr>
+                
+                <!-- Purpose -->
+                <tr class="border-b">
+                    <td class="py-3 px-6 font-semibold">1. Purpose of the Study</td>
+                    <td class="py-3 px-6">
+                        <p>The purpose of this research is to [briefly describe the aim of the study]. We are conducting this study to better understand [mention the specific area of research, such as perceptions, behaviors, trends, etc.].</p>
+                    </td>
+                </tr>
+                
+                <!-- Participation Details -->
+                <tr class="border-b">
+                    <td class="py-3 px-6 font-semibold">2. What Your Participation Involves</td>
+                    <td class="py-3 px-6">
+                        <p><strong>Study Design:</strong> This study involves [qualitative/quantitative/mixed-methods] research. Your participation may include:</p>
+                        <p><strong>Duration:</strong> Your participation will take approximately [insert duration] per session, and there will be [insert number] session(s).</p>
+                    </td>
+                </tr>
+                
+                <!-- Voluntary Participation -->
+                <tr class="border-b">
+                    <td class="py-3 px-6 font-semibold">3. Voluntary Participation</td>
+                    <td class="py-3 px-6">
+                        <p>Your participation in this study is entirely voluntary. You may refuse to participate or withdraw from the study at any time without any consequences or loss of benefits. If you choose to withdraw, any data you have provided up to that point can be retained or destroyed, according to your preference.</p>
+                    </td>
+                </tr>
+                
+                <!-- Risks and Benefits -->
+                <tr class="border-b">
+                    <td class="py-3 px-6 font-semibold">4. Risks and Benefits</td>
+                    <td class="py-3 px-6">
+                        <p><strong>Risks:</strong> We do not anticipate any major risks associated with participation. However, you may feel uncomfortable answering certain questions. You may skip any questions that make you uncomfortable or choose to stop participating at any time.</p>
+                        <p><strong>Benefits:</strong> While there may not be direct personal benefits, your participation will contribute to a better understanding of [mention the research focus], which may benefit society, [specific groups], or the field of research in the future.</p>
+                    </td>
+                </tr>
+                
+                <!-- Confidentiality -->
+                <tr class="border-b">
+                    <td class="py-3 px-6 font-semibold">5. Confidentiality and Data Protection</td>
+                    <td class="py-3 px-6">
+                        <p>Your privacy and the confidentiality of the data you provide are of the utmost importance to us. We will take the following measures to protect your data:</p>
+                        <ul class="list-disc pl-6 mt-2">
+                            <li>Anonymity: Your name and any identifying information will be removed or replaced with a pseudonym unless you agree to be identified in the research.</li>
+                            <li>Data Storage: All data will be securely stored in [describe location, e.g., encrypted files, password-protected devices] and only accessible by the research team.</li>
+                            <li>Data Use: The data collected will be used solely for the purposes of this study and may be included in academic publications or presentations. In such cases, no personally identifiable information will be disclosed.</li>
+                            <li>Data Retention: Your data will be kept for [insert duration] after the study’s completion, after which it will be securely destroyed unless you consent to it being stored for future research purposes.</li>
+                        </ul>
+                    </td>
+                </tr>
+                
+                <!-- Contact Info -->
+                <tr class="border-b">
+                    <td class="py-3 px-6 font-semibold">7. Contact for Questions and Ethical Concerns</td>
+                    <td class="py-3 px-6">
+                        <p>If you have any questions about the study, your participation, or your rights as a participant, you can contact:</p>
+                        <div id="contacts-container">
+                            <!-- Contacts will be added dynamically -->
+                        </div>
+                        <button onclick="addContact()" class="mt-2 bg-green-500 text-white px-3 py-1 rounded text-sm hover:bg-green-600">Add Contact</button>
+                    </td>
+                </tr>
+                
+                <!-- Consent Section -->
+                <tr class="border-b">
+                    <td class="py-3 px-6 font-semibold">8. Consent</td>
+                    <td class="py-3 px-6">
+                        <p>By signing below, you are indicating that:</p>
+                        <ul class="list-disc pl-6 mt-2 space-y-1">
+                            <li>You have read and understood the information provided in this form.</li>
+                            <li>You have had the opportunity to ask questions and receive satisfactory answers.</li>
+                            <li>You voluntarily agree to participate in this study.</li>
+                            <li>You will receive a copy of this consent form for your records.</li>
+                        </ul>
+                        
+                        <!-- Participant Signatures -->
+                        <div class="mt-4">
+                            <p class="font-semibold">Participant’s Name: <input type="text" class="border rounded p-1 inline-block"></p>
+                            <p class="font-semibold">Participant’s Signature: <span class="signature-line inline-block"></span></p>
+                            <p class="font-semibold">Date: <input type="date" class="border rounded p-1 inline-block"></p>
+                        </div>
+                        
+                        <!-- Researcher Signatures -->
+                        <div id="researcher-signatures" class="mt-4">
+                            <!-- Researcher signature lines will be added here -->
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Initialize with one researcher and contact
+        addResearcher();
+        addContact();
+        
+        function addResearcher() {
+            const container = document.getElementById('researchers-container');
+            const index = container.children.length + 1;
+            
+            const researcherDiv = document.createElement('div');
+            researcherDiv.className = 'mb-3 p-3 border rounded bg-gray-50';
+            researcherDiv.innerHTML = `
+                <div class="flex flex-col space-y-2">
+                    <input type="text" placeholder="Researcher ${index} Name" class="p-2 border rounded interactive-element" onclick="applyEffects(this)">
+                    <input type="email" placeholder="Email" class="p-2 border rounded interactive-element" onclick="applyEffects(this)">
+                    <input type="tel" placeholder="Phone" class="p-2 border rounded interactive-element" onclick="applyEffects(this)">
+                    <textarea placeholder="Additional contact info" class="p-2 border rounded h-20 interactive-element" onclick="applyEffects(this)"></textarea>
+                </div>
+            `;
+            container.appendChild(researcherDiv);
+        }
+        
+        function addContact() {
+            const container = document.getElementById('contacts-container');
+            const index = container.children.length + 1;
+            
+            const contactDiv = document.createElement('div');
+            contactDiv.className = 'mb-3 p-3 border rounded bg-gray-50';
+            contactDiv.innerHTML = `
+                <div class="flex flex-col space-y-2">
+                    <input type="text" placeholder="Contact Person ${index}" class="p-2 border rounded interactive-element" onclick="applyEffects(this)">
+                    <input type="email" placeholder="Email" class="p-2 border rounded interactive-element" onclick="applyEffects(this)">
+                    <input type="tel" placeholder="Phone" class="p-2 border rounded interactive-element" onclick="applyEffects(this)">
+                </div>
+            `;
+            container.appendChild(contactDiv);
+        }
+        
+        function applyEffects(element) {
+            // Apply glow effect
+            element.classList.add('glow-effect', 'color-cycling');
+            
+            // Change background color repeatedly
+            let colors = ['bg-red-100', 'bg-blue-100', 'bg-green-100', 'bg-yellow-100'];
+            let currentColorIndex = 0;
+            
+            const interval = setInterval(() => {
+                element.className = element.className.replace(/bg-\w+-100/g, '');
+                element.classList.add(colors[currentColorIndex]);
+                currentColorIndex = (currentColorIndex + 1) % colors.length;
+            }, 2000);
+            
+            // Stop effects after 10 seconds
+            setTimeout(() => {
+                clearInterval(interval);
+                element.classList.remove('glow-effect', 'color-cycling');
+                element.className = element.className.replace(/bg-\w+-100/g, '');
+            }, 10000);
+            
+            // Text-to-speech
+            speakText(element.value || element.placeholder);
+        }
+        
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                speechSynthesis.speak(utterance);
+            }
+        }
+        
+        // Add initial researcher signatures
+        function updateResearcherSignatures() {
+            const container = document.getElementById('researcher-signatures');
+            container.innerHTML = '';
+            
+            const researchers = document.querySelectorAll('#researchers-container > div');
+            researchers.forEach((_, index) => {
+                const signatureDiv = document.createElement('div');
+                signatureDiv.className = 'mt-4';
+                signatureDiv.innerHTML = `
+                    <p class="font-semibold">Researcher’s Name: <input type="text" class="border rounded p-1 inline-block"></p>
+                    <p class="font-semibold">Researcher’s Signature: <span class="signature-line inline-block"></span></p>
+                    <p class="font-semibold">Date: <input type="date" class="border rounded p-1 inline-block"></p>
+                `;
+                container.appendChild(signatureDiv);
+            });
+        }
+        
+        // Update signatures when researchers are added
+        document.addEventListener('click', (e) => {
+            if (e.target.matches('.interactive-element') && !document.querySelector('.glow-effect')) {
+                updateResearcherSignatures();
+            }
+        });
+        
+        // Initial call
+        updateResearcherSignatures();
+    </script>
+</body>
+</html>
